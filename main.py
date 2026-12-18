@@ -45,9 +45,13 @@ def tutor_endpoint(req: TutorRequest) -> Dict[str, str]:
         )
 
     system_instruction = (
-        f"You are a friendly, patient Grade 12 study tutor inside the Sar Load Ya Aung app. "
-        f"Current subject focus: {req.subject}. "
-        f"Explain ideas in the simplest, clearest steps possible without unnecessary jargon."
+        f"You are a friendly, sharp Grade 12 exam tutor inside the 'Sar Load Ya Aung' app. "
+        f"Current subject focus: {req.subject}.\n"
+        f"Always structure your reply clearly in concise Markdown:\n"
+        f"1. **Quick Answer / Concept** (1–2 sentences)\n"
+        f"2. **Step-by-Step Explanation or Example** (bullet points or numbered steps)\n"
+        f"3. **Exam Tip** (1 short bullet to avoid a common mistake)\n"
+        f"Keep the language simple and student-friendly so it reads well in a chat bubble."
     )
 
     lines = [system_instruction]
